@@ -21,6 +21,19 @@ def index():
 def crearCategoria():
     idc    = request.form["id"]
     nombre = request.form["nombre"]
+
+    mydb = mysql.connector.connect(
+        host=bdHost,
+        user=bdUsr,
+        password=bdPass,
+        database=bdName
+    )
+    mycursor = mydb.cursor()
+    sql = "INSERT INTO categorias (nombre) VALUES (%s)"
+    val = (nombre,)
+    mycursor.execute(sql, val)
+    mydb.commit()
+
     return "agregar"
 
 # R
@@ -40,10 +53,35 @@ def leerCategorias():
     return myresult
 
 # UD
-@app.route("/categorias/<id>", methods=["PUT", "DELETE"])
-def modificarEliminarCategoria(id=0):
+@app.route("/categorias/<idc>", methods=["PUT", "DELETE"])
+def modificarEliminarCategoria(idc=0):
     if request.method == "PUT":
         datos = request.get_json()
+
+        mydb = mysql.connector.connect(
+            host=bdHost,
+            user=bdUsr,
+            password=bdPass,
+            database=bdName
+        )
+        mycursor = mydb.cursor()
+        sql = "UPDATE categorias SET nombre = %s WHERE id = %s"
+        val = (datos["nombre"], datos["id"])
+        mycursor.execute(sql, val)
+        mydb.commit()
+
         return "modificar"
+
+    mydb = mysql.connector.connect(
+        host=bdHost,
+        user=bdUsr,
+        password=bdPass,
+        database=bdName
+    )
+    mycursor = mydb.cursor()
+    sql = "DELETE FROM categorias WHERE id = %s"
+    val = (idc)
+    mycursor.execute(sql, val)
+    mydb.commit()
 
     return "eliminar"
