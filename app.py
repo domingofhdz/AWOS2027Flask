@@ -80,7 +80,7 @@ def modificarEliminarCategoria(idc=0):
     )
     mycursor = mydb.cursor()
     sql = "DELETE FROM categorias WHERE id = %s"
-    val = (idc)
+    val = (idc,)
     mycursor.execute(sql, val)
     mydb.commit()
 
