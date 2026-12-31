@@ -37,9 +37,27 @@
             $("#categoria").submit(function (event) {
                 event.preventDefault()
 
-                $.post("/categoria", $(this).serialize(), function (respuesta) {
-                    leerCategorias()
-                })
+                const id = $("#id").val()
+
+                if (id) {
+                    $.ajax({
+                        url: `/categorias/${id}`,
+                        method: "PUT",
+                        contentType: "application/json",
+                        data: JSON.stringify({
+                            id: id,
+                            nombre: $("#nombre").val()
+                        })
+                        .done(function (respuesta) {
+                            leerCategorias()
+                        })
+                    })
+                }
+                else {
+                    $.post("/categoria", $(this).serialize(), function (respuesta) {
+                        leerCategorias()
+                    })
+                }
             })
 
             // D
