@@ -44,6 +44,10 @@
 
             // D
             $(document).on("click", ".btn-eliminar", function (event) {
+                if (!confirm("Quieres eliminar este registro?")) {
+                    return
+                }
+
                 const id = $(this).data("id")
 
                 $.ajax({
