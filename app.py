@@ -13,7 +13,7 @@ bdPass = os.getenv("BD_PASS")
 bdUsr  = os.getenv("BD_USR")
 
 @app.route("/")
-@app.route("/categorias/<idc>")
+@app.route("/categorias/<int:idc>")
 def index(idc=0):
     categorias = ((0,""))
 
