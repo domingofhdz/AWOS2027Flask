@@ -12,21 +12,47 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", function (event) {
-            $.get("/categorias", function (categorias) {
-                $("#tbodyCategorias").html("")
+            // R
+            function leerCategorias() {
+                $.get("/categorias", function (categorias) {
+                    $("#tbodyCategorias").html("")
 
-                for (const x in categorias) {
-                    const categoria = categorias[x]
+                    for (const x in categorias) {
+                        const categoria = categorias[x]
 
-                    $("#tbodyCategorias").append(`<tr>
-                        <td>${categoria[0]}</td>
-                        <td>${categoria[1]}</td>
-                        <td>
-                            <button type="button" class="btn-solid theme-info" data-id="${categoria[0]}">Editar</button>
-                            <button type="button" class="btn-solid theme-danger" data-id="${categoria[0]}">Eliminar</button>
-                        </td>
-                    </tr>`)
-                }
+                        $("#tbodyCategorias").append(`<tr>
+                            <td>${categoria[0]}</td>
+                            <td>${categoria[1]}</td>
+                            <td>
+                                <button type="button" class="btn-solid theme-info btn-editar" data-id="${categoria[0]}">Editar</button>
+                                <button type="button" class="btn-solid theme-danger btn-eliminar" data-id="${categoria[0]}">Eliminar</button>
+                            </td>
+                        </tr>`)
+                    }
+                })
+            }
+            leerCategorias()
+
+            // C
+            $("#categoria").submit(function (event) {
+                event.preventDefault()
+
+                $.post("/categoria", $(this).serialize(), function (respuesta) {
+                    leerCategorias()
+                })
+            })
+
+            // D
+            $(document).on("click", ".btn-eliminar", function (event) {
+                const id = $(this).data("id")
+
+                $.ajax({
+                    url: `/categorias/${id}`,
+                    method: "DELETE"
+                })
+                .done(function (respuesta) {
+                    leerCategorias()
+                })
             })
         })
     </script>
