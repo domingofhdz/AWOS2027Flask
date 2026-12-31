@@ -13,24 +13,8 @@ bdPass = os.getenv("BD_PASS")
 bdUsr  = os.getenv("BD_USR")
 
 @app.route("/")
-@app.route("/categorias/<int:idc>")
-def index(idc=0):
-    categorias = ((0,""))
-
-    if idc > 0:
-        mydb = mysql.connector.connect(
-            host=bdHost,
-            user=bdUsr,
-            password=bdPass,
-            database=bdName
-        )
-        mycursor = mydb.cursor()
-        sql = "SELECT * FROM categorias WHERE id = %s"
-        val = (idc,)
-        mycursor.execute(sql, val)
-        categorias = mycursor.fetchall()
-
-    return render_template("index.html", categoria=categorias[0])
+def index():
+    return render_template("index.html")
 
 # C
 @app.route("/categoria", methods=["POST"])
