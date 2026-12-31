@@ -5,7 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>APP</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+
+    <script src="https://code.jquery.com/jquery-4.1.0.min.js" integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk=" crossorigin="anonymous"></script>
+
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" defer></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function (event) {
+            $.get("/categorias", function (categorias) {
+                $("#tbodyCategorias").html("")
+
+                for (const x in categorias) {
+                    const categoria = categorias[x]
+
+                    $("#tbodyCategorias").append(`<tr>
+                        <td>${categoria[0]}</td>
+                        <td>${categoria[1]}</td>
+                        <td>
+                            <button type="button" class="btn-solid theme-info" data-id="${categoria[0]}">Editar</button>
+                            <button type="button" class="btn-solid theme-danger" data-id="${categoria[0]}">Eliminar</button>
+                        </td>
+                    </tr>`)
+                }
+            })
+        })
+    </script>
 </head>
 <body>
     <div class="container">
@@ -23,6 +47,19 @@
                 <button type="reset" id="cancelar" name="cancelar" class="btn-solid theme-secondary">Cancelar</button>
             </div>
         </form>
+
+        <div class="table-resposive">
+            <table class="table table-sm table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Nombre</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyCategorias"></tbody>
+            </table>
+        </div>
     </div>
 </body>
 </html>
