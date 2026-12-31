@@ -24,7 +24,7 @@
                             <td>${categoria[0]}</td>
                             <td>${categoria[1]}</td>
                             <td>
-                                <button type="button" class="btn-solid theme-info btn-editar" data-id="${categoria[0]}">Editar</button>
+                                <a class="btn-solid theme-info btn-editar" href="/categorias/${categoria[0]}">Editar</a>
                                 <button type="button" class="btn-solid theme-danger btn-eliminar" data-id="${categoria[0]}">Eliminar</button>
                             </td>
                         </tr>`)
@@ -66,11 +66,11 @@
         <form method="post" id="categoria">
             <div class="mb-1">
                 <label for="id">Id:</label>
-                <input type="text" class="form-control" id="id" name="id" readonly>
+                <input type="text" class="form-control" id="id" name="id" readonly value="{{ categoria[0] }}">
             </div>
             <div class="mb-1">
                 <label for="nombre">Nombre:</label>
-                <input type="text" class="form-control" id="nombre" name="nombre">
+                <input type="text" class="form-control" id="nombre" name="nombre" value="{{ categoria[1] }}">
             </div>
             <div class="mb-1 text-end">
                 <button type="submit" id="guardar" name="guardar" class="btn-solid theme-primary">Guardar</button>
